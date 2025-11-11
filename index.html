@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ejercicios resueltos de Física I - Leyes de Newton para ITCA FEPARE, con soluciones paso a paso y gráficos explicativos.">
+  <title>Física I - Leyes de Newton (ITCA FEPARE)</title>
+
+  <!-- FontAwesome correcto -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Fuente y colores base -->
+  <style>
+    :root {
+      --primary-color: #1e3a8a; /* Azul oscuro */
+      --secondary-color: #3b82f6; /* Azul medio */
+      --accent-color: #93c5fd; /* Azul claro */
+      --bg-color: #f3f4f6; /* Gris claro */
+      --text-color: #111827; /* Gris oscuro */
+      --white: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: var(--primary-color);
+      color: var(--white);
+      text-align: center;
+      padding: 1.5rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    .institution-info {
+      background-color: var(--white);
+      margin: 1rem auto;
+      padding: 1rem;
+      border-radius: 8px;
+      max-width: 1000px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .info-item {
+      background-color: var(--accent-color);
+      padding: 0.5rem;
+      border-radius: 5px;
+      text-align: center;
+    }
+
+    main {
+      padding: 2rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .exercise-card {
+      background-color: var(--white);
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .exercise-card:hover {
+      transform: scale(1.01);
+    }
+
+    .exercise-header {
+      background-color: var(--secondary-color);
+      color: var(--white);
+      padding: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .exercise-header i {
+      transition: transform 0.3s ease;
+    }
+
+    .exercise-header.active i {
+      transform: rotate(90deg);
+    }
+
+    .exercise-content {
+      display: none;
+      padding: 1rem 1.5rem;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .exercise-content.active {
+      display: block;
+    }
+
+    .diagram {
+      display: block;
+      margin: 1rem auto;
+      text-align: center;
+      max-width: 100%;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 10px;
+      background-color: #f9f9f9;
+    }
+
+    .solution-btn {
+      background-color: var(--accent-color);
+      color: var(--text-color);
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: background-color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .solution-btn:hover {
+      background-color: var(--secondary-color);
+      color: var(--white);
+    }
+
+    .solution-content {
+      display: none;
+      background-color: #e0f2fe;
+      border-left: 5px solid var(--secondary-color);
+      padding: 1rem;
+      margin-top: 1rem;
+      border-radius: 8px;
+      line-height: 1.6;
+      transition: all 0.4s ease;
+    }
+
+    .solution-content.active {
+      display: block;
+    }
+
+    .formula {
+      font-family: "Cambria Math", "Times New Roman", serif;
+      background-color: #f1f5f9;
+      padding: 0.3rem 0.5rem;
+      border-radius: 5px;
+      display: inline-block;
+      margin: 0.2rem 0;
+    }
+
+    .step {
+      margin: 1rem 0;
+      padding-left: 1rem;
+      border-left: 3px solid var(--secondary-color);
+    }
+
+    .result {
+      background-color: #dbeafe;
+      padding: 1rem;
+      border-radius: 8px;
+      font-weight: bold;
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      background-color: var(--primary-color);
+      color: var(--white);
+      margin-top: 2rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    @media (max-width: 768px) {
+      main {
+        padding: 1rem;
+      }
+
+      .exercise-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <h1>Ejercicios Resueltos - Leyes de Newton (Física I - ITCA FEPARE)</h1>
+</header>
+
+<div class="institution-info">
+  <h2 style="text-align: center; color: var(--primary-color); margin-top: 0;">Guía #4 - Módulo: Leyes de Newton</h2>
+  <div class="info-grid">
+    <div class="info-item">
+      <strong>Docente:</strong><br>
+      Angela María Gómez Rodríguez
+    </div>
+    <div class="info-item">
+      <strong>Alumno:</strong><br>
+      JOSE ROBERTO CANJURA CORDOVA
+    </div>
+    <div class="info-item">
+      <strong>Grupo:</strong><br>
+      DSN121
+    </div>
+    <div class="info-item">
+      <strong>Fecha:</strong><br>
+      10/11/2025
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- Ejercicio 1 -->
+  <div class="exercise-card">
+    <div class="exercise-header" onclick="toggleExercise(1)">
+      <span>Ejercicio 1: Fuerza de rozamiento</span>
+      <i class="fas fa-chevron-right"></i>
+    </div>
+    <div class="exercise-content">
+      <p>Sobre un cuerpo de 15 kg de masa y apoyado en una superficie horizontal, se aplica una fuerza de 80 N, paralela al suelo. ¿Qué valor tiene la fuerza de rozamiento en los siguientes casos?</p>
+      <p>a) Si el cuerpo se mueve con velocidad constante de 4 m/s.</p>
+      <p>b) Si se mueve con una aceleración constante de 0.4 m/s².</p>
+
+      <svg class="diagram" viewBox="0 0 400 200" width="300">
+        <rect x="50" y="50" width="300" height="20" fill="#e5e7eb" stroke="#333" stroke-width="1"/>
+        <rect x="150" y="70" width="100" height="60" fill="#fbbf24" stroke="#333" stroke-width="2"/>
+        <text x="200" y="105" text-anchor="middle" font-weight="bold">15 kg</text>
+
+        <!-- Fuerza aplicada -->
+        <line x1="250" y1="100" x2="350" y2="100" stroke="#ef4444" stroke-width="3" marker-end="url(#arrowhead)"/>
+        <text x="300" y="90" text-anchor="middle" fill="#ef4444" font-weight="bold">F = 80 N</text>
+
+        <!-- Fuerza de rozamiento -->
+        <line x1="150" y1="100" x2="50" y2="100" stroke="#3b82f6" stroke-width="3" marker-end="url(#arrowhead)"/>
+        <text x="100" y="90" text-anchor="middle" fill="#3b82f6" font-weight="bold">fᵣ</text>
+
+        <defs>
+          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#333"/>
+          </marker>
+        </defs>
+      </svg>
+
+      <button class="solution-btn" onclick="toggleSolution(1, 'a')">
+        <i class="fas fa-eye"></i> Ver Solución Parte A
+      </button>
+      <div class="solution-content" id="solution-1-a">
+        <p><strong>Parte A: Cuerpo con velocidad constante de 4 m/s</strong></p>
+        <div class="step">
+          <p><strong>Datos:</strong></p>
+          <p><span class="formula">m = 15 kg</span></p>
+          <p><span class="formula">F = 80 N</span></p>
+          <p><span class="formula">v = 4 m/s (constante)</span></p>
+          <p><span class="formula">a = 0 m/s² (velocidad constante)</span></p>
+        </div>
+
+        <div class="step">
+          <p><strong>Desarrollo:</strong></p>
+          <p>Aplicando la Segunda Ley de Newton:</p>
+          <p><span class="formula">ΣF = m·a</span></p>
+          <p><span class="formula">F - fᵣ = m·0</span></p>
+          <p><span class="formula">F - fᵣ = 0</span></p>
+          <p><span class="formula">fᵣ = F = 80 N</span></p>
+        </div>
+
+        <div class="result">
+          <p>La fuerza de rozamiento es <strong>80 N</strong></p>
+        </div>
+      </div>
+
+      <button class="solution-btn" onclick="toggleSolution(1, 'b')">
+        <i class="fas fa-eye"></i> Ver Solución Parte B
+      </button>
+      <div class="solution-content" id="solution-1-b">
+        <p><strong>Parte B: Cuerpo con aceleración constante de 0.4 m/s²</strong></p>
+        <div class="step">
+          <p><strong>Datos:</strong></p>
+          <p><span class="formula">m = 15 kg</span></p>
+          <p><span class="formula">F = 80 N</span></p>
+          <p><span class="formula">a = 0.4 m/s²</span></p>
+        </div>
+
+        <div class="step">
+          <p><strong>Desarrollo:</strong></p>
+          <p>Aplicando la Segunda Ley de Newton:</p>
+          <p><span class="formula">ΣF = m·a</span></p>
+          <p><span class="formula">F - fᵣ = m·a</span></p>
+          <p><span class="formula">fᵣ = F - m·a</span></p>
+          <p><span class="formula">fᵣ = 80 N - (15 kg)(0.4 m/s²)</span></p>
+          <p><span class="formula">fᵣ = 80 N - 6 N = 74 N</span></p>
+        </div>
+
+        <div class="result">
+          <p>La fuerza de rozamiento es <strong>74 N</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ejercicio 2 -->
+  <div class="exercise-card">
+    <div class="exercise-header" onclick="toggleExercise(2)">
+      <span>Ejercicio 2: Sistema de dos bloques con cuerda</span>
+      <i class="fas fa-chevron-right"></i>
+    </div>
+    <div class="exercise-content">
+      <p>Dos bloques de masa M=3 kg y m=4 kg están unidos por una cuerda ideal y descansan sobre una superficie horizontal sin roce. Si una fuerza de magnitud S=10 N se le aplica al bloque de masa m horizontalmente, encuentre la aceleración del sistema y la tensión de la cuerda que une a los bloques.</p>
+
+      <svg class="diagram" viewBox="0 0 500 200" width="300">
+        <rect x="50" y="50" width="400" height="20" fill="#e5e7eb" stroke="#333" stroke-width="1"/>
+
+        <!-- Bloque M -->
+        <rect x="100" y="70" width="80" height="60" fill="#93c5fd" stroke="#333" stroke-width="2"/>
+        <text x="140" y="105" text-anchor="middle" font-weight="bold">M = 3 kg</text>
+
+        <!-- Bloque m -->
+        <rect x="250" y="70" width="80" height="60" fill="#fbbf24" stroke="#333" stroke-width="2"/>
+        <text x="290" y="105" text-anchor="middle" font-weight="bold">m = 4 kg</text>
+
+        <!-- Cuerda -->
+        <line x1="180" y1="100" x2="250" y2="100" stroke="#333" stroke-width="3"/>
+
+        <!-- Fuerza S -->
+        <line x1="330" y1="100" x2="400" y2="100" stroke="#ef4444" stroke-width="3" marker-end="url(#arrowhead)"/>
+        <text x="365" y="90" text-anchor="middle" fill="#ef4444" font-weight="bold">S = 10 N</text>
+
+        <!-- Tensión -->
+        <line x1="180" y1="100" x2="220" y2="100" stroke="#10b981" stroke-width="3" marker-end="url(#arrowhead)"/>
+        <text x="200" y="90" text-anchor="middle" fill="#10b981" font-weight="bold">T</text>
+      </svg>
+
+      <button class="solution-btn" onclick="toggleSolution(2, 'a')">
+        <i class="fas fa-eye"></i> Ver Solución
+      </button>
+      <div class="solution-content" id="solution-2-a">
+        <div class="step">
+          <p><strong>Datos:</strong></p>
+          <p><span class="formula">M = 3 kg</span></p>
+          <p><span class="formula">m = 4 kg</span></p>
+          <p><span class="formula">S = 10 N</span></p>
+          <p><span class="formula">Superficie sin roce</span></p>
+        </div>
+
+        <div class="step">
+          <p><strong>Paso 1: Calcular la aceleración del sistema</strong></p>
+          <p>Los bloques se mueven juntos con la misma aceleración:</p>
+          <p><span class="formula">mₜₒₜₐₗ = M + m = 3 kg + 4 kg = 7 kg</span></p>
+          <p>Aplicando la Segunda Ley de Newton al sistema completo:</p>
+          <p><span class="formula">ΣF = mₜₒₜₐₗ · a</span></p>
+          <p><span class="formula">S = (M + m) · a</span></p>
+          <p><span class="formula">10 N = 7 kg · a</span></p>
+          <p><span class="formula">a = 10/7 ≈ 1.43 m/s²</span></p>
+        </div>
+
+        <div class="step">
+          <p><strong>Paso 2: Calcular la tensión de la cuerda</strong></p>
+          <p>Analizando el bloque M:</p>
+          <p><span class="formula">ΣF = M · a</span></p>
+          <p><span class="formula">T = M · a</span></p>
+          <p><span class="formula">T = 3 kg × 1.43 m/s²</span></p>
+          <p><span class="formula">T ≈ 4.29 N</span></p>
+        </div>
+
+        <div class="result">
+          <p>Aceleración del sistema: <strong>1.43 m/s²</strong></p>
+          <p>Tensión de la cuerda: <strong>4.29 N</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ejercicio 3 -->
+  <div class="exercise-card">
+    <div class="exercise-header" onclick="toggleExercise(3)">
+      <span>Ejercicio 3: Sistema con masa colgante y polea</span>
+      <i class="fas fa-chevron-right"></i>
+    </div>
+    <div class="exercise-content">
+      <p>Un bloque de masa M=5 kg sobre una superficie horizontal sin roce está conectado a un bloque de masa m=2 kg, que cuelga verticalmente, por una cuerda que pasa por una polea ideal. El sistema se deja actuar libremente, encuentre la aceleración de cada masa y la tensión de la cuerda.</p>
+
+      <svg class="diagram" viewBox="0 0 400 300" width="300">
+        <!-- Superficie -->
+        <rect x="50" y="50" width="300" height="20" fill="#e5e7eb" stroke="#333" stroke-width="1"/>
+
+        <!-- Polea -->
+        <circle cx="300" cy="90" r="25" fill="#ddd" stroke="#333" stroke-width="2"/>
+        <circle cx="300" cy="90" r="5" fill="#333"/>
+
+        <!-- Bloque M -->
+        <rect x="100" y="70" width="80" height="60" fill="#93c5fd" stroke="#333" stroke-width="2"/>
+        <text x="140" y="105" text-anchor="middle" font-weight="bold">M = 5 kg</text>
+
+        <!-- Cuerda horizontal -->
+        <line x1="180" y1="100" x2="275" y2="100" stroke="#333" stroke-width="2"/>
+
+        <!-- Cuerda vertical -->
+        <line x1="300" y1="115" x2="300" y2="200" stroke="#333" stroke-width="2"/>
+
+        <!-- Bloque m -->
+        <rect x="270" y="200" width="60" height="60" fill="#fbbf24" stroke="#333" stroke-width="2"/>
+        <text x="300" y="235" text-anchor="middle" font-weight="bold">m = 2 kg</text>
+
+        <!-- Tensión -->
+        <line x1="180" y1="100" x2="220" y2="100" stroke="#10b981" stroke-width="3" marker-end="url(#arrowhead)"/>
+        <text x="200" y="90" text-anchor="middle" fill="#10b981" font-weight="bold">T</text>
+
+        <!-- Peso -->
+        <line x1="300" y1="260" x2="300" y2="290" stroke="#ef4444" stroke-width="3" marker-end="url(#arrowhead)"/>
+        <text x="310" y="280" text-anchor="start" fill="#ef4444" font-weight="bold">mg</text>
+      </svg>
+
+      <button class="solution-btn" onclick="toggleSolution(3, 'a')">
+        <i class="fas fa-eye"></i> Ver Solución
+      </button>
+      <div class="solution-content" id="solution-3-a">
+        <div class="step">
+          <p><strong>Datos:</strong></p>
+          <p><span class="formula">M = 5 kg (horizontal)</span></p>
+          <p><span class="formula">m = 2 kg (vertical)</span></p>
+          <p><span class="formula">g = 9.8 m/s²</span></p>
+          <p><span class="formula">Superficie sin roce</span></p>
+        </div>
+
+        <div class="step">
+          <p><strong>Paso 1: Plantear ecuaciones</strong></p>
+          <p>Para el bloque M (horizontal):</p>
+          <p><span class="formula">T = M·a</span></p>
+          <p>Para el bloque m (vertical):</p>
+          <p><span class="formula">m·g - T = m·a</span></p>
+        </div>
+
+        <div class="step">
+          <p><strong>Paso 2: Resolver el sistema</strong></p>
+          <p>Sustituyendo T de la primera ecuación en la segunda:</p>
+          <p><span class="formula">m·g - M·a = m·a</span></p>
+          <p><span class="formula">m·g = a(M + m)</span></p>
+          <p><span class="formula">a = (m·g)/(M + m)</span></p>
+          <p><span class="formula">a = (2 kg × 9.8 m/s²)/(5 kg + 2 kg)</span></p>
+          <p><span class="formula">a = 19.6/7 ≈ 2.8 m/s²</span></p>
+        </div>
+
+        <div class="step">
+          <p><strong>Paso 3: Calcular la tensión</strong></p>
+          <p><span class="formula">T = M·a = 5 kg × 2.8 m/s² = 14 N</span></p>
+        </div>
+
+        <div class="result">
+          <p>Aceleración del sistema: <strong>2.8 m/s²</strong></p>
+          <p>Tensión de la cuerda: <strong>14 N</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ejercicio 4 -->
+  <div class="exercise-card">
+    <div class="exercise-header" onclick="toggleExercise(4)">
+      <span>Ejercicio 4: Sistema con polea y masas iguales</span>
+      <i class="fas fa-chevron-right"></i>
+    </div>
+    <div class="exercise-content">
+      <p>Un bloque de masa m se encuentra sobre una superficie horizontal sin roce, unida a través de una cuerda ideal que pasa por una polea ideal a un bloque de masa m. Determine la aceleración del sistema y la tensión de la cuerda.</p>
+
+      <svg class="diagram" viewBox="0 0 400 300" width="300">
+        <!-- Superficie -->
+        <rect x="50" y="50" width="300" height="20" fill="#e5e7eb" stroke="#333" stroke-width="1"/>
+
+        <!-- Polea -->
+        <circle cx="300" cy="90" r="25" fill="#ddd" stroke="#333" stroke-width="2"/>
+        <circle cx="300" cy="90" r="5" fill="#333"/>
+
+        <!-- Bloque horizontal -->
+        <rect x="100" y="70" width="80" height="60" fill="#93c5fd" stroke="#333" stroke-width="2"/>
+        <text x="140" y="105" text-anchor="middle" font-weight="bold">m</text>
+
+        <!-- Cuerda horizontal -->
+        <line x1="180" y1="100" x2="275" y2="100" stroke="#333" stroke-width="2"/>
+
+        <!-- Cuerda vertical -->
+        <line x1="300" y1="115" x2="300" y2="200" stroke="#333" stroke-width="2"/>
+
+        <!-- Bloque vertical -->
+        <rect x="270" y="200" width="60" height="60" fill="#fbbf24" stroke="#333" stroke-width="2"/>
+        <text x="300" y="235" text-anchor="middle" font-weight="bold">m</text>
+      </svg>
+
+      <button class="solution-btn" onclick="toggleSolution(4, 'a')">
+        <i class="fas fa-eye"></i> Ver Solución
+      </button>
+      <div class="solution-content" id="solution-4-a">
+        <div class="step">
+          <p><strong>Datos:</strong></p>
+          <p><span class="formula">Masa horizontal = m</span></p>
+          <p><span class="formula">Masa vertical = m</span></p>
+          <p><span class="formula">Superficie sin roce</span></p>
+        </div>
+
+        <div class="step">
+          <p><strong>Paso 1: Plantear ecuaciones</strong></p>
+          <p>Para el bloque horizontal:</p>
+          <p><span class="formula">T = m·a</span></p>
+          <p>Para el bloque vertical:</p>
+          <p><span class="formula">m·g - T = m·a</span></p>
+        </div>
+
+        <div class="step">
+          <p><strong>Paso 2: Resolver el sistema</strong></p>
+          <p>Sustituyendo T de la primera ecuación en la segunda:</p>
+          <p><span class="formula">m·g - m·a = m·a</span></p>
+          <p><span class="formula">m·g = 2m·a</span></p>
+          <p><span class="formula">a = g/2</span></p>
+          <p><span class="formula">a = 9.8/2 = 4.9 m/s²</span></p>
+        </div>
+
+        <div class="step">
+          <p><strong>Paso 3: Calcular la tensión</strong></p>
+          <p><span class="formula">T = m·a = m·(g/2) = m·g/2</span></p>
+        </div>
+
+        <div class="result">
+          <p>Aceleración del sistema: <strong>4.9 m/s²</strong></p>
+          <p>Tensión de la cuerda: <strong>m·g/2</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ejercicio 5 -->
+  <div class="exercise-card">
+    <div class="exercise-header" onclick="toggleExercise(5)">
+      <span>Ejercicio 5: Dos bloques en plano inclinado doble</span>
+      <i class="fas fa-chevron-right"></i>
+    </div>
+    <div class="exercise-content">
+      <p>Dos bloques de masa m=4 kg y M=7 kg están sobre un plano inclinado doble de ángulos β=20° y θ=40°. Los bloques están unidos por una cuerda ideal que pasa por una polea ideal. Determine la aceleración del sistema.</p>
+
+      <svg class="diagram" viewBox="0 0 500 300" width="300">
+        <!-- Plano izquierdo -->
+        <line x1="100" y1="250" x2="250" y2="150" stroke="#333" stroke-width="2"/>
+
+        <!-- Plano derecho -->
+        <line x1="250" y1="150" x2="400" y2="250" stroke="#333" stroke-width="2"/>
+
+        <!-- Polea -->
+        <circle cx="250" cy="150" r="20" fill="#ddd" stroke="#333" stroke-width="2"/>
+        <circle cx="250" cy="150" r="5" fill="#333"/>
+
+        <!-- Bloque m -->
+        <rect x="150" y="200" width="60" height="50" fill="#93c5fd" stroke="#333" stroke-width="2" transform="rotate(30 180 225)"/>
+        <text x="180" y="225" text-anchor="middle" font-weight="bold" transform="rotate(30 180 225)">m=4kg</text>
+
+        <!-- Bloque M -->
+        <rect x="290" y="200" width="60" height="50" fill="#fbbf24" stroke="#333" stroke-width="2" transform="rotate(-30 320 225)"/>
+        <text x="320" y="225" text-anchor="middle" font-weight="bold" transform="rotate(-30 320 225)">M=7kg</text>
+
+        <!-- Ángulos -->
+        <text x="150" y="270" text-anchor="middle" fill="#8b5cf6" font-weight="bold">β=20°</text>
+        <text x="350" y="270" text-anchor="middle" fill="#8b5cf6" font-weight="bold">θ=40°</text>
+      </svg>
+
+      <button class="solution-btn" onclick="toggleSolution(5, 'a')">
+        <i class="fas fa-eye"></i> Ver Solución
+      </button>
+      <div class="solution-content" id="solution-5-a">
+        <div class="step">
+          <p><strong>Datos:</strong></p>
+          <p><span class="formula">m = 4 kg, β = 20°</span></p>
+          <p><span class="formula">M = 7 kg, θ = 40°</span></p>
+          <p><span class="formula">g = 9.8 m/s²</span></p>
+        </div>
+
+        <div class="step">
+          <p><strong>Paso 1: Calcular componentes del peso</strong></p>
+          <p>Para el bloque m:</p>
+          <p><span class="formula">Fₘ = m·g·sen(20°) = 4×9.8×0.342 ≈ 13.41 N</span></p>
+          <p>Para el bloque M:</p>
+          <p><span class="formula">Fₘ = M·g·sen(40°) = 7×9.8×0.643 ≈ 44.11 N</span></p>
+        </div>
+
+        <div class="step">
+          <p><strong>Paso 2: Determinar dirección del movimiento</strong></p>
+          <p>Como 44.11 N > 13.41 N, el bloque M bajará y el bloque m subirá.</p>
+        </div>
+
+        <div class="step">
+          <p><strong>Paso 3: Plantear ecuaciones</strong></p>
+          <p>Para el bloque m (subiendo):</p>
+          <p><span class="formula">T - m·g·sen(20°) = m·a</span></p>
+          <p>Para el bloque M (bajando):</p>
+          <p><span class="formula">M·g·sen(40°) - T = M·a</span></p>
+        </div>
+
+        <div class="step">
+          <p><strong>Paso 4: Resolver el sistema</strong></p>
+          <p>Sumando ambas ecuaciones:</p>
+          <p><span class="formula">M·g·sen(40°) - m·g·sen(20°) = (M + m)·a</span></p>
+          <p><span class="formula">44.11 - 13.41 = (7 + 4)·a</span></p>
+          <p><span class="formula">30.7 = 11·a</span></p>
+          <p><span class="formula">a = 30.7/11 ≈ 2.79 m/s²</span></p>
+        </div>
+
+        <div class="result">
+          <p>Aceleración del sistema: <strong>2.79 m/s²</strong></p>
+          <p>El sistema se mueve con el bloque M bajando y el bloque m subiendo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © 2025 - ITCA FEPARE | Desarrollado por José Roberto Canjura
+</footer>
+
+<script>
+  function toggleExercise(num) {
+    const content = document.querySelectorAll(".exercise-content")[num - 1];
+    const header = document.querySelectorAll(".exercise-header")[num - 1];
+    const icon = header.querySelector("i");
+
+    content.classList.toggle("active");
+    header.classList.toggle("active");
+
+    if (content.classList.contains("active")) {
+      icon.style.transform = "rotate(90deg)";
+    } else {
+      icon.style.transform = "rotate(0deg)";
+    }
+  }
+
+  function toggleSolution(exerciseNum, part) {
+    const solution = document.getElementById(`solution-${exerciseNum}-${part}`);
+    solution.classList.toggle("active");
+
+    // Cambiar texto del botón
+    const button = event.currentTarget;
+    if (solution.classList.contains("active")) {
+      button.innerHTML = '<i class="fas fa-eye-slash"></i> Ocultar Solución';
+    } else {
+      button.innerHTML = '<i class="fas fa-eye"></i> Ver Solución';
+    }
+  }
+
+  // Expandir el primer ejercicio al cargar la página
+  document.addEventListener('DOMContentLoaded', function() {
+    toggleExercise(1);
+  });
+</script>
+</body>
+</html>
